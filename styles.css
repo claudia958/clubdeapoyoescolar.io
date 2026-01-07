@@ -1,0 +1,148 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #000;
+}
+
+/* CONTENEDOR */
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* VIDEO */
+.video-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+    background: #000;
+}
+
+/* CONTENIDO */
+.content {
+    position: relative;
+    z-index: 5;
+    height: 100%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 600px;
+}
+
+/* TEXTO */
+.content h1 {
+    color: #fff;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+/* BOTÓN WHATSAPP (DESKTOP) */
+.whatsapp-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    background: #25D366;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+}
+
+.whatsapp-btn img {
+    width: 24px;
+}
+
+/* 📱 MODO CELULAR */
+@media (max-width: 768px) {
+
+    .content {
+        justify-content: flex-start;
+        padding-top: 120px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .content h1 {
+        font-size: 28px;
+        margin-bottom: 16px;
+    }
+
+    /* BOTÓN DEBAJO DEL TEXTO */
+    .whatsapp-btn {
+        align-self: center;
+        margin-top: 10px;
+        width: 100%;
+        justify-content: center;
+    }
+}
+/* BOTÓN WHATSAPP FLOTANTE ANIMADO */
+.whatsapp-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    box-shadow: 0 0 0 rgba(37, 211, 102, 0.6);
+    animation: pulse 2s infinite, float 3s ease-in-out infinite;
+}
+
+.whatsapp-float img {
+    width: 34px;
+}
+
+/* ANIMACIÓN PULSO */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+    }
+    70% {
+        box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+/* ANIMACIÓN FLOTANTE */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* 📱 AJUSTE MÓVIL */
+@media (max-width: 768px) {
+    .whatsapp-float {
+        width: 55px;
+        height: 55px;
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .whatsapp-float img {
+        width: 30px;
+    }
+}
